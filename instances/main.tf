@@ -16,8 +16,11 @@ resource "aws_instance" "Sandbox" {
 }
 
 resource "aws_key_pair" "deployer" {
-  key_name   = "aws_key"
-  public_key = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBX4/VjapiTnKz7aFw8Cw35onYJuaU0l/5qp4O4VmhKx mamadousylla@Mac"
+  key_name = "aws_key"
+  #public_key = "ssh-ed25519 AAAA C3NzaC1lZDI1NTE5AAAAIBX4/VjapiTnKz7aFw8Cw35onYJuaU0l/5qp4O4VmhKx mamadousylla@Mac"
+  public_key = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOnAziK+HthBXcYw2JxXyFseqDSeRRLMhaMOIUIpy8rR aws_key"
+  # ssh -i ~/.ssh/aws_key ec2-user@<PUBLIC-IP>
+
 }
 
 resource "aws_security_group" "sg_ssh" {
